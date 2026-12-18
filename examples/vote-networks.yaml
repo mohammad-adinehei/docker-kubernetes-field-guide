@@ -1,0 +1,17 @@
+# Layer this file on top of vote-compose.yaml.
+services:
+  vote:
+    networks: [ballot]
+  redis:
+    networks: [ballot]
+  result:
+    networks: [results]
+  db:
+    networks: [results]
+  worker:
+    networks: [ballot, results]
+networks:
+  ballot:
+    driver: bridge
+  results:
+    driver: bridge
