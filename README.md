@@ -65,7 +65,7 @@ Use a registry such as Harbor when multiple hosts need a common source. Tag an i
 
 **In this section:** Container-to-container connections, published ports, persistent data, and what Compose adds.
 
-**Example files:** [Compose configuration](examples/compose.yaml) and [run commands](examples/README.md#docker-and-compose). For a real multi-service example, see [Vote app Compose](examples/vote-compose.yaml) and its [walkthrough](examples/vote-class-lab.md).
+**Example files:** [Compose configuration](examples/compose.yaml) and [run commands](examples/README.md#docker-and-compose). For a real multi-service example, see [Vote app Compose](examples/vote-compose.yaml) and its [walkthrough](examples/vote-class-lab.md). To separate the two data paths, apply the [two-network override](examples/vote-networks.yaml) and verify membership in the [network lab](examples/network-and-pod-labs.md#separate-the-vote-networks).
 
 Containers on the same user-defined network can reach each other by service name. Inside a container, **localhost** points to that container, not the database next door. Published ports are for traffic entering from the host or outside; internal dependencies usually do not need host ports. Compose gives a related set of containers one configuration and a shared default network.
 
@@ -97,7 +97,7 @@ Startup order is not readiness: when an app depends on a database, use an approp
 
 **In this section:** The control plane, worker nodes, containerd, kubeadm, and what Cilium adds to the cluster.
 
-**Example files:** [Web manifest](examples/web.yaml) for a first deployment after the cluster is ready.
+**Example files:** [Web manifest](examples/web.yaml) for a first deployment after the cluster is ready, plus [registry and cluster troubleshooting](examples/network-and-pod-labs.md#diagnose-the-first-broken-layer).
 
 Kubernetes reconciles the desired state you submit with observed cluster state. The API server is the entry point; etcd stores cluster state; the scheduler assigns Pods to nodes; controllers reconcile resources; the kubelet runs assigned workloads through a runtime such as containerd. A network plugin provides Pod connectivity. The control plane and cluster networking are separate layers: the API can answer before Pod networking is ready.
 
@@ -121,9 +121,9 @@ Workload cleanup and node removal are different operations. Before draining a no
 
 ## 5. Workloads, health, and scheduling
 
-**In this section:** Pods and controllers, probe behavior, CPU and memory sizing, and how placement rules work.
+**In this section:** Pods and controllers, shared Pod volumes, probe behavior, CPU and memory sizing, and how placement rules work.
 
-**Example files:** [Web Deployment and readiness probe](examples/web.yaml) and [PostgreSQL StatefulSet](examples/vote-app.yaml).
+**Example files:** [Web Deployment and readiness probe](examples/web.yaml), [PostgreSQL StatefulSet](examples/vote-app.yaml), and a [two-container Pod with `emptyDir`](examples/shared-emptydir-pod.yaml) with [run and verification steps](examples/network-and-pod-labs.md#share-a-volume-inside-one-pod).
 
 | Resource | Choose it when |
 | --- | --- |
