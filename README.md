@@ -18,6 +18,8 @@ A practical, topic-based study guide for moving from a single container to a sma
 
 **In this section:** Images and containers, Linux isolation, and the commands you use to inspect and operate an application.
 
+**Example files:** [Sample web page](examples/index.html) and its [Dockerfile](examples/Dockerfile).
+
 An **image** is a packaged filesystem and startup configuration. A **container** is an instance of that image with its own process environment and writable layer. Containers share the host kernel; they are not lightweight virtual machines with their own kernel. Linux namespaces isolate views of resources such as processes, mounts, and networks. Cgroups account for and constrain resource use. A layered filesystem lets an image reuse read-only layers while a container writes its own changes on top.
 
 ~~~bash
@@ -37,6 +39,8 @@ Use logs for application output, inspect for runtime configuration, and exec for
 ## 2. Building and moving images
 
 **In this section:** Dockerfile instructions, build caching, multi-stage builds, registries, and offline image archives.
+
+**Example files:** [Dockerfile](examples/Dockerfile), [build context exclusions](examples/.dockerignore), and [sample HTML](examples/index.html).
 
 A Dockerfile describes how to build an image. **RUN** executes at build time; **CMD** supplies the default command at runtime. Prefer **WORKDIR** to repeated directory changes and **COPY** for ordinary local files. Use exec-form startup (a JSON array) when a shell is not needed; it avoids an extra shell in the process chain. Copy dependency manifests before application code when that lets builds reuse dependency layers. Keep credentials and unrelated files out of the build context with a carefully maintained **.dockerignore**.
 
@@ -60,6 +64,8 @@ Use a registry such as Harbor when multiple hosts need a common source. Tag an i
 ## 3. Networks, storage, and Compose
 
 **In this section:** Container-to-container connections, published ports, persistent data, and what Compose adds.
+
+**Example files:** [Compose configuration](examples/compose.yaml) and [run commands](examples/README.md#docker-and-compose).
 
 Containers on the same user-defined network can reach each other by service name. Inside a container, **localhost** points to that container, not the database next door. Published ports are for traffic entering from the host or outside; internal dependencies usually do not need host ports. Compose gives a related set of containers one configuration and a shared default network.
 
@@ -91,6 +97,8 @@ Startup order is not readiness: when an app depends on a database, use an approp
 
 **In this section:** The control plane, worker nodes, containerd, kubeadm, and what Cilium adds to the cluster.
 
+**Example files:** [Web manifest](examples/web.yaml) for a first deployment after the cluster is ready.
+
 Kubernetes reconciles the desired state you submit with observed cluster state. The API server is the entry point; etcd stores cluster state; the scheduler assigns Pods to nodes; controllers reconcile resources; the kubelet runs assigned workloads through a runtime such as containerd. A network plugin provides Pod connectivity. The control plane and cluster networking are separate layers: the API can answer before Pod networking is ready.
 
 **Lab setup order:**
@@ -115,6 +123,8 @@ Workload cleanup and node removal are different operations. Before draining a no
 
 **In this section:** Pods and controllers, probe behavior, CPU and memory sizing, and how placement rules work.
 
+**Example files:** [Web Deployment and readiness probe](examples/web.yaml) and [PostgreSQL StatefulSet](examples/vote-app.yaml).
+
 | Resource | Choose it when |
 | --- | --- |
 | Pod | Processes need the same network identity or tightly coupled lifecycle. Containers in a Pod share the network namespace. An init container can complete setup before the app starts. |
@@ -129,6 +139,8 @@ Requests reserve scheduling capacity; limits constrain runtime use. CPU uses cor
 ## 6. Service discovery and rollouts
 
 **In this section:** Stable service addresses, ClusterIP vs NodePort vs LoadBalancer, MetalLB on bare metal, and controlled application updates.
+
+**Example files:** [Deployment and ClusterIP Service](examples/web.yaml) and [EndpointSlice and port-forward checks](examples/README.md#kubernetes-deployment-and-service).
 
 A Service selects Pods by label and provides a stable endpoint even when replicas change. **ClusterIP** stays inside the cluster. **NodePort** exposes a node port. **LoadBalancer** asks an implementation to provision ingress; for a bare-metal lab, MetalLB can allocate and announce an IP from a configured pool. Its Layer 2 mode needs both an address pool and an L2 advertisement. Keep the range reserved and avoid DHCP overlap. An allocated IP does not prove that the IP is announced correctly or that the backend responds.
 
@@ -147,6 +159,8 @@ Deployments normally use **RollingUpdate**; readiness and surge/unavailable sett
 ## 7. Vote app lab and troubleshooting
 
 **In this section:** Component responsibilities, importing local images, validating the data path, and diagnosing a pending external IP.
+
+**Example files:** [Complete Vote app manifests](examples/vote-app.yaml) and [end-to-end verification steps](examples/README.md#kubernetes-vote-app).
 
 **Data flow:** Vote UI → Redis queue → worker → PostgreSQL → Result UI. In a simple Compose setup, services discover each other on the project network. In Kubernetes, give Redis and PostgreSQL stable Service names; expose only the Vote and Result frontends where intended. Stateless frontends and workers can use Deployments. PostgreSQL can use a StatefulSet with a suitable volume if votes need to survive Pod replacement. An exercise that omits persistent storage is useful for wiring, not a durability test.
 
