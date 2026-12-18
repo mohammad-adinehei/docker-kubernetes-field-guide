@@ -65,7 +65,7 @@ Use a registry such as Harbor when multiple hosts need a common source. Tag an i
 
 **In this section:** Container-to-container connections, published ports, persistent data, and what Compose adds.
 
-**Example files:** [Compose configuration](examples/compose.yaml) and [run commands](examples/README.md#docker-and-compose).
+**Example files:** [Compose configuration](examples/compose.yaml) and [run commands](examples/README.md#docker-and-compose). For a real multi-service example, see [Vote app Compose](examples/vote-compose.yaml) and its [walkthrough](examples/vote-class-lab.md).
 
 Containers on the same user-defined network can reach each other by service name. Inside a container, **localhost** points to that container, not the database next door. Published ports are for traffic entering from the host or outside; internal dependencies usually do not need host ports. Compose gives a related set of containers one configuration and a shared default network.
 
@@ -140,7 +140,7 @@ Requests reserve scheduling capacity; limits constrain runtime use. CPU uses cor
 
 **In this section:** Stable service addresses, ClusterIP vs NodePort vs LoadBalancer, MetalLB on bare metal, and controlled application updates.
 
-**Example files:** [Deployment and ClusterIP Service](examples/web.yaml) and [EndpointSlice and port-forward checks](examples/README.md#kubernetes-deployment-and-service).
+**Example files:** [Deployment and ClusterIP Service](examples/web.yaml) and [EndpointSlice and port-forward checks](examples/README.md#kubernetes-deployment-and-service). The [class lab walkthrough](examples/vote-class-lab.md) also demonstrates how to verify a Vote rollout.
 
 A Service selects Pods by label and provides a stable endpoint even when replicas change. **ClusterIP** stays inside the cluster. **NodePort** exposes a node port. **LoadBalancer** asks an implementation to provision ingress; for a bare-metal lab, MetalLB can allocate and announce an IP from a configured pool. Its Layer 2 mode needs both an address pool and an L2 advertisement. Keep the range reserved and avoid DHCP overlap. An allocated IP does not prove that the IP is announced correctly or that the backend responds.
 
@@ -160,7 +160,7 @@ Deployments normally use **RollingUpdate**; readiness and surge/unavailable sett
 
 **In this section:** Component responsibilities, importing local images, validating the data path, and diagnosing a pending external IP.
 
-**Example files:** [Complete Vote app manifests](examples/vote-app.yaml) and [end-to-end verification steps](examples/README.md#kubernetes-vote-app).
+**Example files:** [Complete Vote app manifests](examples/vote-app.yaml) and [end-to-end verification steps](examples/README.md#kubernetes-vote-app). See the [expanded Vote lab](examples/vote-class-lab.md), [Compose stack](examples/vote-compose.yaml), and [persistent-volume claim](examples/vote-pvc.yaml).
 
 **Data flow:** Vote UI → Redis queue → worker → PostgreSQL → Result UI. In a simple Compose setup, services discover each other on the project network. In Kubernetes, give Redis and PostgreSQL stable Service names; expose only the Vote and Result frontends where intended. Stateless frontends and workers can use Deployments. PostgreSQL can use a StatefulSet with a suitable volume if votes need to survive Pod replacement. An exercise that omits persistent storage is useful for wiring, not a durability test.
 
