@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: field-guide-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: field-guide-web
+  template:
+    metadata:
+      labels:
+        app: field-guide-web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: field-guide-web
+spec:
+  selector:
+    app: field-guide-web
+  ports:
+    - port: 80
+      targetPort: http
