@@ -1,5 +1,7 @@
 # Docker & Kubernetes Field Guide
 
+**Hands-on labs:** [Dockerfile, Compose, and Kubernetes manifests](examples/README.md), with commands to run and verify each example.
+
 A practical, topic-based study guide for moving from a single container to a small Kubernetes application. It distills Docker and Kubernetes class notes into original explanations and lab examples. Use a disposable lab or an explicitly approved test environment for the commands below.
 
 ## Contents
