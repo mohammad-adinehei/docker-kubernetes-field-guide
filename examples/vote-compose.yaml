@@ -1,0 +1,47 @@
+# Disposable local lab. The upstream demo expects these service names and
+# sample database credentials. Do not expose this project to the public internet.
+name: field-guide-vote
+services:
+  vote:
+    image: ${VOTE_IMAGE:-dockersamples/examplevotingapp_vote:latest}
+    ports:
+      - "127.0.0.1:8082:80"
+    depends_on:
+      redis:
+        condition: service_healthy
+  result:
+    image: ${RESULT_IMAGE:-dockersamples/examplevotingapp_result:latest}
+    ports:
+      - "127.0.0.1:8083:80"
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    image: ${WORKER_IMAGE:-dockersamples/examplevotingapp_worker:latest}
+    depends_on:
+      redis:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+  redis:
+    image: redis:alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+volumes:
+  db-data:

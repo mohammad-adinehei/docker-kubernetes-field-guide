@@ -1,0 +1,14 @@
+# Optional dependency for the persistent variant; not used by vote-app.yaml
+# until the StatefulSet's db-data volume is wired to this claim. Follow
+# vote-class-lab.md in a fresh namespace. Requires a suitable default
+# StorageClass unless the explicitly prepared static NFS variant is used.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: db-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
